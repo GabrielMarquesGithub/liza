@@ -1,0 +1,44 @@
+{
+	"name": "liza",
+	"private": true,
+	"type": "module",
+	"workspaces": [
+		"frontend",
+		"backend"
+	],
+	"scripts": {
+		"dev": "concurrently -k --names Frontend,Backend -c '#039be5,#fbc02d' 'npm run dev:frontend' 'npm run dev:backend'",
+		"dev:frontend": "npm -w frontend run dev",
+		"dev:backend": "npm -w backend run dev",
+		"build": "npm run build:backend && npm run build:frontend",
+		"build:frontend": "npm -w frontend run build",
+		"build:backend": "npm -w backend run build",
+		"build:docs": "npm -w backend run build:docs",
+		"start": "concurrently -k --names Frontend,Backend -c '#039be5,#fbc02d' 'npm run start:frontend' 'npm run start:backend'",
+		"start:frontend": "npm -w frontend run start",
+		"start:backend": "npm -w backend run start",
+		"gen:api": "npm run build:docs -w backend && npm run gen:api -w frontend",
+		"lint:check": "biome check",
+		"lint:fix": "biome check --write",
+		"commit": "cz",
+		"git:hooks": "npx --no simple-git-hooks"
+	},
+	"simple-git-hooks": {
+		"pre-commit": "npx --no biome check --staged --no-errors-on-unmatched --write",
+		"commit-msg": "npx --no -- commitlint --edit $1"
+	},
+	"config": {
+		"commitizen": {
+			"path": "cz-conventional-changelog"
+		}
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.3.2",
+		"@commitlint/cli": "^20.1.0",
+		"@commitlint/config-conventional": "^20.0.0",
+		"commitizen": "^4.3.1",
+		"concurrently": "^9.2.1",
+		"simple-git-hooks": "^2.13.1",
+		"typescript": "^5.9.3"
+	}
+}

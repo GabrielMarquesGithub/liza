@@ -1,0 +1,19 @@
+enum Role {
+  USER // Mensagem do usuário
+  AI // Resposta da IA
+}
+
+model Message {
+  id      String @id @default(cuid())
+  content String
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  chatId String @map("chat_id")
+  chat   Chat   @relation(fields: [chatId], references: [id], onDelete: Cascade)
+
+  role Role
+
+  @@index([chatId])
+  @@map("messages")
+}

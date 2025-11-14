@@ -1,0 +1,11 @@
+# Compartilhado
+node_modules
+.env
+.vscode
+
+# Frontend
+frontend/src/generated/orval
+
+# Backend
+dist
+backend/src/generated/prisma
